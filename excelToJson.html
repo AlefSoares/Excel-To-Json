@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Conversor Excel para JSON</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        textarea { width: 100%; height: 150px; margin-bottom: 10px; }
+        pre { background: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; }
+        button { padding: 10px 20px; cursor: pointer; background: #28a745; color: white; border: none; }
+    </style>
+</head>
+<body>
+
+    <h2>Cole os dados da sua Planilha abaixo:</h2>
+    <textarea id="inputData" placeholder="Cole aqui (ex: copie do Excel e cole)"></textarea>
+    <button onclick="convertToJson()">Transformar em JSON</button>
+
+    <h3>Resultado:</h3>
+    <pre id="outputJSON"></pre>
+
+    <script>
+        function convertToJson() {
+            const input = document.getElementById('inputData').value;
+            const lines = input.trim().split('\n');
+            const result = [];
+            
+            // O Excel separa colunas por Tabulação (\t) ao copiar
+            const headers = lines[0].split('\t');
+
+            for (let i = 1; i < lines.length; i++) {
+                const obj = {};
+                const currentLine = lines[i].split('\t');
+
+                headers.forEach((header, index) => {
+                    obj[header.trim()] = currentLine[index] ? currentLine[index].trim() : null;
+                });
+
+                result.push(obj);
+            }
+
+            document.getElementById('outputJSON').textContent = JSON.stringify(result, null, 4);
+        }
+    </script>
+
+</body>
+</html>
